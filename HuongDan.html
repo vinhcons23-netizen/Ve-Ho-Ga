@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>VHG – Hướng dẫn nhanh</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:32px auto;padding:0 16px;line-height:1.55;color:#1d232a}
+h1{font-size:24px}h2{font-size:18px;margin-top:28px;border-bottom:1px solid #dde2e7;padding-bottom:4px}
+code{background:#f1f3f5;padding:1px 5px;border-radius:3px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #dde2e7;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f6f8fa}</style></head>
+<body>
+<h1>VHG – vẽ hố ga BTCT, shop thép, bảng khối lượng</h1>
+<p>Plugin AutoCAD nội bộ. Chạy trên AutoCAD 2018 → 2024 (.NET Framework 4.8) và AutoCAD 2025 trở lên (.NET 8). Không cần NETLOAD: AutoCAD tự nạp khi khởi động.</p>
+
+<h2>1. Lệnh</h2>
+<table><tr><th>Lệnh</th><th>Việc làm</th></tr>
+<tr><td><code>VHG</code></td><td>Mở <b>bảng chọn</b> trên màn hình: chọn file Excel, xem loại ga và danh sách ga (đánh dấu ga cần vẽ), chỉnh tỷ lệ / vẽ thép / số cột mỗi tờ / tự xuất Excel, xem cảnh báo dữ liệu. Bấm <b>Vẽ các ga đã chọn</b> rồi chọn điểm đặt bản vẽ, hoặc <b>Xuất Excel</b> để chỉ xuất shop thép + khối lượng.</td></tr>
+<tr><td><code>VHGKEY</code></td><td>Xem mã máy, nhập lại key kích hoạt.</td></tr>
+<tr><td><code>VHGCAPNHAT</code></td><td>Kiểm tra bản mới trên GitHub, tải file cài.</td></tr>
+<tr><td><code>VHGCMD</code></td><td>Cùng chức năng nhưng hỏi ở dòng lệnh: <b>Vetatca</b>, <b>Chonga</b>, <b>Xuatexcel</b>, <b>Filekhac</b>, <b>Tuychon</b>.</td></tr>
+<tr><td><code>VHGDRAW</code></td><td>Vẽ nhanh tất cả ga của file đang mở (file Excel lưu lại sẽ tự nạp lại).</td></tr>
+<tr><td><code>VHGEXPORT</code></td><td>Chỉ xuất file shop thép và bảng khối lượng.</td></tr></table>
+
+<h2>Kích hoạt</h2>
+<p>Lần đầu gõ lệnh VHG sẽ hiện hộp <b>Kích hoạt bản quyền</b> với <b>mã máy</b> (16 ký tự). Gửi mã máy cho tác giả (Ngô Quang Vinh – 0879157678) để nhận key, dán key vào ô và bấm <b>Kích hoạt</b>. Key chỉ dùng được trên đúng máy (mainboard) đó.</p>
+
+<h2>2. Sáu loại ga (mỗi loại một module riêng)</h2>
+<table><tr><th>Loại</th><th>Sheet dữ liệu</th><th>Phần riêng của loại</th></tr>
+<tr><td>1 – Ga thăm liền khối</td><td>GaThamLienKhoi</td><td>Trần đổ liền tường, vát góc đáy/trần, cổ ga, nắp gang hoặc tấm nắp BTCT, gờ đỡ nắp + thép góc.</td></tr>
+<tr><td>2 – Ga thăm nắp rời</td><td>GaThamNapRoi</td><td>Tấm trần đúc sẵn đặt trên vữa đệm, chốt thép đầu tường, móc nâng trần; thép tường dừng ở đỉnh tường; tấm nắp BTCT chia tấm + thép góc mép tấm.</td></tr>
+<tr><td>3 – Ga thăm thu nắp rời</td><td>GaThamThuNapRoi</td><td>Như loại 2 + cửa thu nước (lỗ khoét tường, hộp cửa thu, giằng đỉnh 4Ø + đai, lót riêng).</td></tr>
+<tr><td>4 – Ga thăm thu liền khối</td><td>GaThamThuLienKhoi</td><td>Như loại 1 + cửa thu nước.</td></tr>
+<tr><td>5 – Ga thăm không cổ</td><td>GaThamKhongCo</td><td>Không trần, không cổ; gờ vát đỉnh tường đỡ tấm nắp, thép góc + neo; tấm nắp BTCT nhập dày/Ø/bước theo từng ga.</td></tr>
+<tr><td>6 – Ga thu cổ tường xây</td><td>GaThuCoXay</td><td>Tấm trần đúc sẵn + chốt thép như loại 2; cổ xây gạch, giằng miệng BTCT có gờ đỡ tấm nắp, lớp phủ vỉa hè; bê tông tạo dốc trong lòng ga; ống chờ đấu nối (VD <code>D110+D160</code>). Cao xây nhập trực tiếp, hoặc để trống và nhập <b>Htđ</b> để tool tự tính. Cửa thu nước là tuỳ chọn ở CF.Ga.</td></tr></table>
+<p>Loại ga được nhận theo tên sheet trong file Excel. Thư mục <b>Tài liệu\VHG\File mẫu</b> có sẵn 6 file mẫu, mỗi loại một file.</p>
+
+<h2>3. Kết quả mỗi lần vẽ</h2>
+<ul>
+<li>Bản vẽ mỗi ga: mặt bằng, mặt cắt A-A/B-B, cốt thép mặt cắt, lưới đáy/trần, tấm nắp, cửa thu (C-C), khai triển 4 tường × 2 lớp, bảng thống kê và <b>shop thép từng thanh</b>.</li>
+<li>Shop từng thanh: mỗi thanh (và từng chiều dài của thanh bị lỗ cắt) vẽ đúng kích thước theo tỷ lệ tờ, mỗi thanh là một polyline liền, kích thước từng đoạn là dim đo thật chỉ hiện chữ (ẩn đường kích thước và đường gióng); L là tổng kích thước các đoạn.</li>
+<li>Ký hiệu thép là block động lấy từ thư viện <code>VHG-ThuVien.dxf</code> trong thư mục cài đặt. Trên mặt bằng, mặt cắt: <code>VHG_KHT</code>, chọn block rồi bấm mũi tên để đổi kiểu P21, P11, P12, P13, T21, T11, T12, T13. Trên shop từng thanh: <code>VHG_KHTCTSH</code>, kéo điểm giữa bóng để dời số hiệu. Nháy đúp để sửa chữ. Đường dẫn gắn liền với ký hiệu: dời block thì đường dẫn theo. Mũi tên chỉ vào thanh vẽ thành nét, thanh bị cắt (chấm tròn) thì mỗi chấm có một vòng tròn bao quanh, gom về đường chung. Hậu tố lớp trên shop: <code>-B</code> lớp dưới, <code>-T</code> lớp trên, <code>-B+T</code> cả hai lớp, <code>-N</code> thép vát, <code>-L</code> gia cường lỗ.</li>
+<li><code>&lt;tên file&gt;.shop.xlsx</code>: shop thép tổng, từng ga, nhãn bó thép.</li>
+<li><code>&lt;tên file&gt;.khoiluong.xlsx</code>: tổng hợp khối lượng + diễn giải từng ga (bê tông, ván khuôn, thép ≤10 / &gt;10, chốt, neo, thép góc, vữa đệm, tấm nắp, cửa thu…).</li>
+</ul>
+<p>Thép trên bản vẽ, bảng thống kê, file shop và bảng khối lượng lấy từ cùng một danh sách thanh, nên luôn khớp nhau.</p>
+
+<h2>4. Lưu ý</h2>
+<ul>
+<li>Nếu đồng thời nạp VHGpro, lệnh <code>VHG</code> có thể trùng tên — chỉ nạp một trong hai.</li>
+<li>Các mục hiểu theo quy ước của VHG: “Vị trí” thép góc ghi bằng số tường (VD <code>123</code> = T1, T2, T3); “Số lượng” thép góc tấm nắp: 2 = hai cạnh dài, 4 = bao 4 cạnh.</li>
+<li>Tuỳ chọn lưu ở <code>%AppData%\VHG\settings.json</code>.</li>
+<li>Gỡ cài đặt: Settings → Apps → VHG, hoặc chạy <code>GoCaiDat.exe</code> trong thư mục plugin.</li>
+</ul>
+</body></html>
