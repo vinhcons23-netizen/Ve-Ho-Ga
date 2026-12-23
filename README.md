@@ -13,7 +13,8 @@ Nhập thông số hố ga trong file Excel, nạp vào tool, tool vẽ ra kết
 
 1. Đóng AutoCAD, chạy `VHG-Setup-1.5.4.exe`.
 2. Mở AutoCAD, gõ lệnh **VHG**.
-3. Bấm **Mở…**, chọn file Excel, chọn hố ga rồi bấm **Vẽ đã chọn (F5)**.
+3. Lần đầu, tool hiện **mã máy** và hỏi key. Gửi mã máy cho người cấp tool để nhận key, dán key vào rồi kích hoạt. Mỗi key chỉ dùng cho một máy; chưa có key thì tool không vẽ và không xuất file.
+4. Bấm **Mở…**, chọn file Excel, chọn hố ga rồi bấm **Vẽ đã chọn (F5)**.
 
 ## Mới trong 1.5.4
 
