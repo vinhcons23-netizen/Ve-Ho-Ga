@@ -4,16 +4,20 @@ Nhập thông số hố ga trong file Excel, nạp vào tool, tool vẽ ra kết
 
 | Tệp | Nội dung |
 |---|---|
-| `VHG-Setup-1.5.3.exe` | Bộ cài **mới nhất** |
+| `VHG-Setup-1.5.4.exe` | Bộ cài **mới nhất** |
 | `VHG-Setup-1.5.2.exe` | Bộ cài bản trước |
 | `HuongDan.html` | Hướng dẫn sử dụng (tải về rồi mở bằng trình duyệt) |
 | `File mau Excel/` | File nhập liệu mẫu cho 6 loại hố ga |
 
 ## Cài đặt
 
-1. Đóng AutoCAD, chạy `VHG-Setup-1.5.3.exe`.
+1. Đóng AutoCAD, chạy `VHG-Setup-1.5.4.exe`.
 2. Mở AutoCAD, gõ lệnh **VHG**.
 3. Bấm **Mở…**, chọn file Excel, chọn hố ga rồi bấm **Vẽ đã chọn (F5)**.
+
+## Mới trong 1.5.4
+
+- Thông báo bản mới lấy từ kho Ve-Ho-Ga này.
 
 ## Mới trong 1.5.3
 
